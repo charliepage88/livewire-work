@@ -117,7 +117,7 @@ class Task extends Model implements Sortable
     public static function getDashboardTasks()
     {
         return (new Task)::where('user_id', auth()->user()->id)
-            ->where('created_at', '>=', date('Y-m-d H:i:s', strtotime('-1 month')))
+            ->where('created_at', '>=', now()->subMonth())
             ->orderBy('grouped_date', 'desc')
             ->orderBy('position', 'asc')
             ->get()
